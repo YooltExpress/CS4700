@@ -1,0 +1,61 @@
+/epitrochoid {
+    10 dict begin
+    /r exch def
+    /d exch def
+    /b exch def
+    /a exch def
+    /totalDeg r 360 mul def
+        1 1 totalDeg
+        {
+            /t exch def
+            /ab a b add def
+            /cost t cos def
+            /sint t sin def
+            /cosab d ab t mul b div cos mul def
+            /sinab d ab t mul b div sin mul def
+            /oldxt ab cost mul def
+            /xt cosab oldxt sub def
+            /oldyt ab sint mul def
+            /yt sinab oldyt sub def
+
+            t 1 eq
+            {xt yt moveto
+            } {xt yt lineto
+            } ifelse
+        } for
+        end
+
+} def
+
+% Below is test code to run epitrochoid
+
+/Times-Roman findfont        % Find the font 
+14 scalefont                 % Make it a bigger font
+setfont                      % Now load the font as the current font
+
+200 750 translate
+
+0 0 moveto
+(50 5 10 1 epitrochoid) show
+0 -100 translate
+0 0 moveto
+50 5 10 1 epitrochoid 
+stroke
+0 -100 translate
+0 -20 translate
+
+0 0 moveto
+(50 10 5 1 epitrochoid) show
+0 -100 translate
+50 10 5 1 epitrochoid
+stroke
+0 -120 translate
+
+0 0 moveto
+(29 7 43 5 epitrochoid) show
+0 -100 translate
+29 7 43 5 epitrochoid
+stroke
+0 -120 translate
+showpage
+
